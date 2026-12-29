@@ -2,6 +2,8 @@
   document.documentElement.classList.remove('no-js');
 
   var header = document.querySelector('.site-header');
+  var setH = function () { if (header) document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px'); };
+  setH(); window.addEventListener('resize', setH);
   var onScroll = function () { if (header) header.classList.toggle('scrolled', window.scrollY > 8); };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
